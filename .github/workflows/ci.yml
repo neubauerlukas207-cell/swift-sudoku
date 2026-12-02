@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  format:
+    name: swift-format
+    runs-on: ubuntu-latest
+    container: swift:6.0.3-noble
+    steps:
+      - uses: actions/checkout@v7
+      - name: Kontrola formátování (swift format lint --strict)
+        run: swift format lint --strict --recursive Package.swift Sources Tests
+
+  test:
+    name: Build a testy (Swift ${{ matrix.swift }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        swift: ["5.10.1", "6.0.3"]
+    container: swift:${{ matrix.swift }}-noble
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: swift build -c release
+      - name: Testy (XCTest)
+        run: swift test -c release
+      - name: Smoke test CLI
+        run: ./scripts/smoke.sh .build/release/sudoku
+      - name: Ukázka do souhrnu běhu
+        run: |
+          {
+            echo '```'
+            .build/release/sudoku generate --difficulty hard --seed 2024
+            echo
+            .build/release/sudoku solve examples/inkala.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
