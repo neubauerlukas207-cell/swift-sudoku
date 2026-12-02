@@ -47,6 +47,6 @@ jobs:
             echo
             .build/release/sudoku solve examples/inkala.txt
             echo
-            .build/release/sudoku rate examples/inkala.txt
+            .build/release/sudoku rate ".2...9..7.9....4..1...28.9.....82.36..8...1..96.13.....1.85...3..4....1.5..2...8."
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"

@@ -6,10 +6,40 @@ Swift balíček (knihovna `SudokuKit` + příkazová řádka `sudoku`) pro sudok
 
 ```
 $ sudoku generate --difficulty hard --seed 2024
-VYSTUP_GENERATE
+. . 1 | . . . | . . .
+9 3 . | . . 6 | . . .
+. 7 2 | . . 4 | . 1 .
+------+-------+------
+. . 5 | 1 8 . | . 4 .
+. . . | 7 . 9 | . . .
+. 6 . | . 3 5 | 2 . .
+------+-------+------
+. 8 . | 5 . . | 6 7 .
+. . . | 9 . . | . 5 2
+. . . | . . . | 9 . .
 
-$ sudoku rate examples/inkala.txt
-VYSTUP_RATE
+Obtížnost: těžká, zadaných čísel: 26
+Seed: 2024, pokusů: 84, čas: 571,3 ms
+
+$ sudoku rate ".2...9..7.9....4..1...28.9.....82.36..8...1..96.13.....1.85...3..4....1.5..2...8."
+Obtížnost: těžká (skóre 145)
+Zadaných čísel: 28 z 81
+Techniky: naked single ×38, hidden single ×15, naked pair ×1, hidden pair ×1, pointing ×4, box/line reduction ×1, X-Wing ×1
+
+$ sudoku solve examples/inkala.txt        # „nejtěžší sudoku světa“ (Arto Inkala)
+8 1 2 | 7 5 3 | 6 4 9
+9 4 3 | 6 8 2 | 1 7 5
+6 7 5 | 4 9 1 | 2 8 3
+------+-------+------
+1 5 4 | 2 3 7 | 8 9 6
+3 6 9 | 8 4 5 | 7 2 1
+2 8 7 | 1 6 9 | 5 3 4
+------+-------+------
+5 2 1 | 9 7 4 | 3 6 8
+4 3 8 | 5 2 6 | 9 1 7
+7 9 6 | 3 1 8 | 4 5 2
+
+Řešení je jediné (2741 uzlů prohledávání, 2,9 ms).
 ```
 
 ## Jak to funguje
@@ -57,7 +87,7 @@ Dancing Links umí sloupec „zakrýt“ (vyřadit ho i všechny řádky, které
 2. Čísla se odebírají v náhodném pořadí ve středově souměrných dvojicích. Odebrání zůstane, jen když má zadání dál jediné řešení a není těžší než cíl.
 3. Když už nejde nic odebrat, zadání se ohodnotí; když neodpovídá cíli přesně, zkusí se nová mřížka.
 
-Pro cíle lehká–těžká stačí na kontrolu jednoznačnosti logický řešič: dělá jen vynucené kroky, takže když vyplní celou mřížku, každé řešení se jí musí rovnat. Algorithm X se pouští jen u expertních zadání. Na 9×9 trvá vygenerování zadání v release buildu řádově desítky milisekund (těžká zadání potřebují víc pokusů, protože X-Wing je vzácný).
+Pro cíle lehká–těžká stačí na kontrolu jednoznačnosti logický řešič: dělá jen vynucené kroky, takže když vyplní celou mřížku, každé řešení se jí musí rovnat. Algorithm X se pouští jen u expertních zadání. Lehké a střední zadání 9×9 je v release buildu hotové za desítky milisekund; těžká potřebují desítky pokusů (zadání, kde je X-Wing opravdu nutný, jsou vzácná), takže trvají kolem půl sekundy.
 
 ## Spuštění
 
