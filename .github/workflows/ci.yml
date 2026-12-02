@@ -46,5 +46,7 @@ jobs:
             .build/release/sudoku generate --difficulty hard --seed 2024
             echo
             .build/release/sudoku solve examples/inkala.txt
+            echo
+            .build/release/sudoku rate examples/inkala.txt
             echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
