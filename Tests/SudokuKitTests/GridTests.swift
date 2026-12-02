@@ -3,7 +3,7 @@ import XCTest
 
 final class GridTests: XCTestCase {
     func testParsesDotsZerosAndSize() throws {
-        let grid = try Grid("003020600900305001001806400008102900700000008006708200002609500800203009005010300")
+        let grid = try Grid(Fixtures.known[0].puzzle)
         XCTAssertEqual(grid.boxSize, 3)
         XCTAssertEqual(grid.side, 9)
         XCTAssertEqual(grid[0, 2], 3)

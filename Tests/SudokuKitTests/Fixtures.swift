@@ -85,7 +85,9 @@ enum Fixtures {
     )
 
     /// No two givens clash, yet there is no solution (PE #96 grid 01 with one changed clue).
-    static let unsolvable = "5.3.2.6..9..3.5..1..18.64....81.29..7.......8..67.82....26.95..8..2.3..9..5.1.3.."
+    static let unsolvable = """
+        5.3.2.6..9..3.5..1..18.64....81.29..7..        .....8..67.82....26.95..8..2.3..9..5.1.3..
+        """
 
     /// The 17-clue puzzle without one clue: still consistent, but no longer unique.
     static let ambiguous = ".........4.........2...........5.4.7..8...3....1.9....3..4..2...5.1........8.6..."
